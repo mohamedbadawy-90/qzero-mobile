@@ -186,6 +186,8 @@ home += ('<a class="tile tile-sky mt-5 block no-underline" href="%s"><p class="f
          href('queue'), ic('timer', 'size-5'), x('hm.turn'), x('hm.clinic'), x('hm.now'), x('hm.ahead'), x('hm.track'))
 home += ('<a class="tile tile-lemon mt-4 flex items-center gap-3 no-underline" href="%s"><span class="grid size-12 place-items-center rounded-full bg-surface">%s</span><span class="flex-1"><b class="block">%s</b><span class="text-small">%s</span></span>%s</a>'
          % (href('inbox'), ic('shield-check', 'size-6'), x('hm.req'), x('hm.reqs'), ic('chevron-right', 'chev rtl:-scale-x-100')))
+home += ('<section class="card mt-4" aria-labelledby="od-h"><h2 id="od-h" class="font-bold">%s</h2><ul class="rows mt-1"><li>%s</li><li>%s</li></ul></section>' % (
+         x('od.h'), row('pill', x('od.rx'), x('od.rxS'), 'rxnew'), row('flask-conical', x('od.ref'), x('od.refS'), 'refnew')))
 qa = [('calendar-days','hm.q1','specialty','tile-sky'),('qr-code','hm.q2','code','tile-sky'),('baby','hm.q3','family','tile-sky'),('heart-pulse','hm.q4','me','tile-sky')]
 home += '<ul class="mt-4 grid grid-cols-2 gap-3">' + ''.join(
     '<li><a class="card flex min-h-28 flex-col justify-between no-underline" href="%s"><span class="row-ico">%s</span><b>%s</b></a></li>' % (href(to), ic(i, 'size-6'), x(k)) for i, k, to, t in qa) + '</ul>'
@@ -216,4 +218,6 @@ screen('notifs', 't.notifs', appbar('home') + main(
     '<li>' + row('shield-check', x('nf.1'), x('nf.1s'), 'request', tone='!bg-tint-lemon !text-ink-900') + '</li>'
     '<li>' + row('timer', x('nf.2'), x('nf.2s'), 'queue') + '</li>'
     '<li>' + row('calendar-check', x('nf.3'), x('nf.3s'), 'apptdetail') + '</li>'
-    '<li>' + row('flask-conical', x('nf.4'), x('nf.4s'), 'request', tone='!bg-tint-lemon !text-ink-900') + '</li>')) + tabbar('home'))
+    '<li>' + row('flask-conical', x('nf.4'), x('nf.4s'), 'request', tone='!bg-tint-lemon !text-ink-900') + '</li>'
+    '<li>' + row('pill', x('nf.5'), x('nf.5s'), 'rxnew') + '</li>'
+    '<li>' + row('flask-conical', x('nf.6'), x('nf.6s'), 'refnew') + '</li>')) + tabbar('home'))

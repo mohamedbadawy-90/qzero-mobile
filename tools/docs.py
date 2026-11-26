@@ -4,7 +4,7 @@ import os, re, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import SCREENS_INDEX, ROOT
 ar = json.load(open(os.path.join(ROOT, 'tools/locales/ar.json'))); en = json.load(open(os.path.join(ROOT, 'tools/locales/en.json')))
-G = {'start': 'البداية والتسجيل', 'home': 'الرئيسية', 'appts': 'الحجز والمواعيد', 'doctors': 'الدكاترة والعيادات', 'profile': 'ملفي الطبي', 'requests': 'طلبات الوصول', 'family': 'العيلة', 'settings': 'الإعدادات والخصوصية', 'link': 'الموافقة بالرابط (ويب)', 'states': 'الحالات'}
+G = {'start': 'البداية والتسجيل', 'home': 'الرئيسية', 'appts': 'الحجز والمواعيد', 'doctors': 'الدكاترة والعيادات', 'orders': 'روشتاتي وتحاليلي', 'profile': 'ملفي الطبي', 'requests': 'طلبات الوصول', 'family': 'العيلة', 'settings': 'الإعدادات والخصوصية', 'link': 'الموافقة بالرابط (ويب)', 'states': 'الحالات'}
 by_path = {'%s/%s' % (g, n): sid for sid, g, n in SCREENS_INDEX}
 out = ['# خريطة الشاشات (%d شاشة)\n' % len(SCREENS_INDEX), 'مولّدة تلقائياً من الصفحات (`python3 tools/docs.py`). العمود الأخير: الشاشات اللي تفتح من هذه الشاشة.\n']
 cur = None; n = 0

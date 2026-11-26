@@ -4,12 +4,12 @@ import json, os, sys, importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 
-for m in ('screens_a', 'screens_b', 'screens_c', 'screens_d', 'screens_e'):
+for m in ('screens_a', 'screens_b', 'screens_c', 'screens_d', 'screens_e', 'screens_f'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), m + '.py')):
         importlib.import_module(m)
 
 GROUPS = [
- ('start', 'g.start', 'g.startD'), ('home', 'g.home', 'g.homeD'), ('appts', 'g.appts', 'g.apptsD'), ('doctors', 'g.doctors', 'g.doctorsD'), ('profile', 'g.profile', 'g.profileD'),
+ ('start', 'g.start', 'g.startD'), ('home', 'g.home', 'g.homeD'), ('appts', 'g.appts', 'g.apptsD'), ('doctors', 'g.doctors', 'g.doctorsD'), ('orders', 'g.orders', 'g.ordersD'), ('profile', 'g.profile', 'g.profileD'),
  ('requests', 'g.requests', 'g.requestsD'), ('family', 'g.family', 'g.familyD'), ('settings', 'g.settings', 'g.settingsD'),
  ('link', 'g.link', 'g.linkD'), ('states', 'g.states', 'g.statesD'),
 ]
@@ -18,6 +18,7 @@ for k, ar, en, da, de in [
  ('home','الرئيسية','Home','دورك الحالي، طلبات الوصول، اختصارات، آخر نشاط.','Your live turn, access requests, shortcuts and recent activity.'),
  ('appts','الحجز والمواعيد','Booking and visits','حجز بسؤال في كل شاشة، الدور المباشر، وملخص الزيارة.','Booking one question at a time, the live queue and the visit summary.'),
  ('doctors','الدكاترة والعيادات','Doctors and clinics','دكاتري، البحث، بروفايل الدكتور والعيادة، ومكان "مُروَّج" واحد بشرح شفاف.','My doctors, search, doctor and clinic profiles, and one clearly labelled promoted slot.'),
+ ('orders','روشتاتي وتحاليلي','Prescriptions and tests','الروشتة تتبعت لصيدلية بموافقتك، وإحالة التحاليل والأشعة: تختار المكان وتتابع الحالة.','A prescription goes to a pharmacy with your approval; for lab and imaging referrals you pick the place and follow the status.'),
  ('profile','ملفي الطبي','My health profile','الأساسيات، التاريخ، المستندات، مين يشوف ملفي، وسجل الوصول.','Essentials, history, documents, who can see it, and the access log.'),
  ('requests','طلبات الوصول','Access requests','الموافقة على طلب بصلاحية ومدة، الإلغاء، وكود الاستقبال.','Approve a request with scope and duration, revoke, and the reception code.'),
  ('family','العيلة','Family','إضافة طفل بنفس الرقم القومي، ملفه، وتحويل السيطرة عند 18.','Add a child under your account, their profile, and handover at 18.'),

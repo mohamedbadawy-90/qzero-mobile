@@ -61,6 +61,8 @@ SCREENS_INDEX = [
  ('who','appts','who'),('review','appts','review'),('booked','appts','booked'),('queue','appts','queue'),('apptdetail','appts','detail'),('cancelbk','appts','cancel'),('summary','appts','summary'),
  # doctors (discover, profiles, promoted placement)
  ('finddoc','doctors','find'),('mydocs','doctors','mine'),('docprofile','doctors','profile'),('clinicprofile','doctors','clinic'),('whyad','doctors','why-promoted'),
+ # orders from the doctor (prescription to a pharmacy, lab and imaging referrals)
+ ('rxnew','orders','prescription'),('pharmchoose','orders','pharmacies'),('rxstatus','orders','prescription-status'),('refnew','orders','referral'),('refchoose','orders','referral-places'),('refstatus','orders','referral-status'),
  # profile
  ('me','profile','me'),('addallergy','profile','add-allergy'),('editbasics','profile','edit-basics'),('history','profile','history'),
  ('visit','profile','visit'),('docs','profile','documents'),('sharing','profile','sharing'),('log','profile','access-log'),

@@ -55,7 +55,10 @@
 
 ## التنقل (مقترح `go_router`)
 تبويبات `StatefulShellRoute`: `home` ، `appts` ، `me` ، `inbox`. باقي المسارات فوقها. أسماء الشاشات في `docs/SCREENS.md` (العمود "يودّي إلى" هو الرسم البياني للتنقل).
-خريطة المسارات: `/welcome`، `/onboarding/{phone,otp,nid,name,blood,allergies,chronic,perms,ready}`، `/home`، `/appts`، `/doctors`، `/doctors/mine`، `/doctors/:id`، `/clinics/:id`، `/book/{specialty,doctor,day,time,who,review,done}`، `/appts/:id`، `/queue/:id`، `/me`، `/me/{history,docs,sharing,log}`، `/inbox`، `/inbox/:id`، `/code`، `/family`، `/family/{add,add-id,:id,handoff}`، `/settings/{privacy,emergency,security,language,delete}`.
+خريطة المسارات: `/welcome`، `/onboarding/{phone,otp,nid,name,blood,allergies,chronic,perms,ready}`، `/home`، `/appts`، `/orders/rx`، `/orders/rx/pharmacies`، `/orders/rx/status`، `/orders/referral`، `/orders/referral/places`، `/orders/referral/status`، `/doctors`، `/doctors/mine`، `/doctors/:id`، `/clinics/:id`، `/book/{specialty,doctor,day,time,who,review,done}`، `/appts/:id`، `/queue/:id`، `/me`، `/me/{history,docs,sharing,log}`، `/inbox`، `/inbox/:id`، `/code`، `/family`، `/family/{add,add-id,:id,handoff}`، `/settings/{privacy,emergency,security,language,delete}`.
+
+## الروشتة والإحالات (كيانات إضافية)
+`PharmacyOrder` (المريض، الصيدلية أو `null` لو متروكة للمريض، الأدوية، الحالة: sent ← confirmed ← preparing ← ready، طريقة الاستلام، كود الاستلام)، `Referral` (نوع: lab/imaging، المطلوب، مستعجل، ملاحظة، المكان أو `null`، الحالة: sent ← booked ← done، والنتيجة كـ`Document`)، `Pharmacy` (توافر لكل دواء: in/low/out، مسافة، ساعات، توصيل)، `Provider` (معمل/مركز أشعة، زمن النتيجة، سحب من البيت). الواجهة بتستخدم نفس مكونات التصميم: بطاقات الاختيار (`ChoiceCard`) والخط الزمني للحالة.
 
 ## النصوص (i18n)
 `tools/locales/ar.json` و`en.json`: 626 مفتاح بنقطة (`ap.h`). ملفات ARB تحتاج مفاتيح camelCase، فحوّلها بسكربت (`ap.h` ← `apH`). المتغيرات في النص (`{n}`) تتحوّل لـ ICU. **الأرقام لاتينية.** الجمل الفيها أرقام أو أسماء لاتينية داخل نص عربي: لفّها بـ `bdi`/`Directionality` عشان الترتيب (مثلاً الرقم القومي المقنّع `••••4821`).

@@ -37,3 +37,14 @@ def promo():
             '<span class="mt-1 block text-small font-semibold text-success-700">%s</span></span>%s</a></section>') % (
             chip(ic('megaphone', 'size-4') + x('dk.promo'), 'bg-ink-100 text-ink-800'), href('whyad'), x('dk.why'), href('docprofile'),
             davatar('م'), x('dk.mona'), x('dk.promoLine'), x('dk.next4'), ic('chevron-right', 'chev rtl:-scale-x-100'))
+
+# ---- orders from the doctor (shown on Home and in notifications)
+L('od.h','من دكتورك','From your doctor')
+L('od.rx','روشتة جديدة','New prescription')
+L('od.rxS','د. سارة علي · اختار الصيدلية وأكّد','Dr. Sara Ali · choose a pharmacy and confirm')
+L('od.ref','إحالة تحاليل','Lab referral')
+L('od.refS','د. سارة علي · اختار المعمل','Dr. Sara Ali · choose the lab')
+L('nf.5','روشتة جديدة من د. سارة علي','New prescription from Dr. Sara Ali')
+L('nf.5s','أكّد الصيدلية عشان الدواء يتجهّز','Confirm the pharmacy so the medicines get prepared')
+L('nf.6','د. سارة علي طلبت تحاليل','Dr. Sara Ali requested lab tests')
+L('nf.6s','اختار المعمل المناسب','Choose the lab that suits you')
