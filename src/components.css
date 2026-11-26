@@ -1,0 +1,82 @@
+/* v2 components. Built from Tailwind utilities (@apply) on the theme tokens. */
+
+/* ---- Skip link ---- */
+.skip-link { @apply absolute start-4 top-4 z-[100] -translate-y-24 rounded-pill bg-ink-900 px-5 py-3 font-semibold text-white focus:translate-y-0; }
+
+/* ---- Buttons (pill) ---- */
+.btn { @apply inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-pill border-2 border-transparent px-7 text-[1.0625rem] font-semibold no-underline transition-all duration-150; }
+.btn:active { transform: scale(.98); }
+.btn-primary { @apply bg-primary text-white hover:bg-primary-hover active:bg-primary-active; }
+.btn-ink { @apply bg-ink-900 text-white hover:bg-ink-700; }
+.btn-soft { @apply bg-brand-100 text-brand-800 hover:bg-brand-200; }
+.btn-line { @apply border-ink-900 bg-transparent text-ink-900 hover:bg-ink-900 hover:text-white; }
+.btn-sm { @apply min-h-11 px-5 text-small; }
+.btn[aria-disabled="true"], .btn:disabled { @apply cursor-not-allowed bg-ink-200 text-ink-600 hover:bg-ink-200; }
+
+/* ---- Option card (radio / checkbox rendered as a big tappable answer, with a letter key) ---- */
+.opt { @apply relative flex min-h-14 cursor-pointer items-center gap-3.5 rounded-lg border-2 border-ink-300 bg-surface px-4 py-3 text-lg font-medium text-ink-900 transition-colors duration-150; }
+.opt:hover { @apply border-brand-600 bg-brand-50; }
+.opt:has(input:checked) { @apply border-brand-600 bg-brand-100; }
+.opt:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.opt-key { @apply grid h-8 min-w-8 shrink-0 place-items-center rounded-sm border-[1.5px] border-brand-700 px-1 text-small font-bold text-brand-700; }
+.opt:has(input:checked) .opt-key { @apply border-brand-600 bg-brand-600 text-white; }
+.opt-check { @apply ms-auto hidden size-6 text-brand-700; }
+.opt:has(input:checked) .opt-check { @apply block; }
+.opt small { @apply block text-small font-normal text-ink-600; }
+
+/* ---- Underline text field (conversational) ---- */
+.field-line { @apply w-full border-0 border-b-[3px] border-ink-300 bg-transparent py-2 text-question text-ink-900 transition-colors duration-150 placeholder:text-ink-500 focus:border-brand-600; }
+.field-line:focus { outline: none; }
+.field-line:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 6px; border-radius: 4px; }
+
+/* ---- Keyboard hint, chips, eyebrow, highlight ---- */
+.kbd { @apply inline-flex h-7 min-w-7 items-center justify-center rounded-sm border border-ink-300 bg-surface px-1.5 text-caption font-semibold text-ink-700; }
+.chip { @apply inline-flex items-center gap-1.5 rounded-pill px-3 py-1 text-small font-semibold; }
+.eyebrow { @apply text-small font-bold uppercase tracking-wider text-brand-700; }
+:lang(ar) .eyebrow { text-transform: none; }
+.hl { --hl: var(--color-tint-sky); display: inline-block; padding: 0 .16em .06em; border-radius: .3em; background-color: var(--hl); color: var(--color-ink-900); line-height: 1; }
+@media (max-width: 639px) { .hl { display: inline; line-height: inherit; padding: .02em .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; } }
+.hl-mint { --hl: var(--color-tint-mint); } .hl-lemon { --hl: var(--color-tint-lemon); } .hl-blush { --hl: var(--color-tint-blush); }
+mark { background: transparent; color: inherit; }
+
+/* ---- Big pastel block (".blk", not ".block": Tailwind already has a `block` utility) ---- */
+.blk { @apply rounded-3xl p-7 md:p-12; }
+
+/* ---- Progress bar ---- */
+.progress { @apply h-1.5 w-full overflow-hidden bg-ink-200; }
+.progress > span { @apply block h-full bg-brand-600 transition-[width] duration-300; width: var(--p, 0%); }
+
+/* ---- Step transition (conversational flows) ---- */
+@keyframes qz-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.step-enter { animation: qz-rise .35s var(--ease-out-soft) both; }
+
+/* ---- FAQ (native <details>) ---- */
+.faq details { @apply border-b border-ink-300; }
+.faq summary { @apply flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-xl font-semibold; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; @apply grid size-9 shrink-0 place-items-center rounded-full bg-brand-100 text-2xl leading-none text-brand-800; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq .answer { @apply max-w-3xl pb-6 text-lead text-ink-700; }
+
+/* ---- Navigation pills (tabs) ---- */
+.nav-pill { @apply inline-flex min-h-11 items-center rounded-pill px-5 text-body font-semibold text-ink-700 no-underline hover:bg-ink-100; }
+.nav-pill[aria-current="page"] { @apply bg-ink-900 text-white hover:bg-ink-900; }
+
+/* ---- Tables ---- */
+.table-clean th { @apply border-b border-ink-300 px-4 py-3 text-start text-small font-semibold text-ink-600; }
+.table-clean td { @apply border-b border-ink-200 px-4 py-4 text-body; }
+
+/* ---- Phone / device mock used as decoration ---- */
+.device { @apply relative mx-auto w-full max-w-[19rem] rounded-[2.75rem] border-[10px] border-ink-900 bg-surface shadow-lift; }
+
+/* ---- Note sentence (button inside the AI note; state is conveyed by underline style, not colour alone) ---- */
+.sent { @apply cursor-pointer rounded-sm bg-brand-100 px-1.5 py-0.5 text-ink-900 underline decoration-brand-300 decoration-2 underline-offset-4; font: inherit; text-align: start; }
+.sent:hover { @apply bg-brand-200; }
+.sent[aria-pressed="true"] { @apply bg-brand-600 text-white no-underline; }
+.sent-nosrc { @apply bg-tint-lemon decoration-warning-600 decoration-dashed; }
+.sent-nosrc:hover { @apply bg-warning-border; }
+.sent-nosrc[aria-pressed="true"] { @apply bg-warning-700 text-white; }
+
+/* Arabic needs more line height than Latin at display sizes (taller ascenders/descenders), and the highlight must not cover the line above. */
+:lang(ar) .text-display { line-height: 1.22; }
+:lang(ar) .text-title, :lang(ar) .text-question { line-height: 1.3; }

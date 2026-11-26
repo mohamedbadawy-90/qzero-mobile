@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+# Promo videos and audio are large binaries: they live outside the repository.
+promo/
+*.mp4
+*.webm
+*.wav

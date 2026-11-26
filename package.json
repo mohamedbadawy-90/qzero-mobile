@@ -1,0 +1,13 @@
+{
+  "name": "qzero-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "QZero patient app (Flutter) design: screens as HTML on Tailwind CSS v4. Arabic + English, accessible.",
+  "scripts": {
+    "build:css": "tailwindcss -i src/qzero.css -o dist/qzero.css",
+    "watch:css": "tailwindcss -i src/qzero.css -o dist/qzero.css --watch",
+    "build:pages": "python3 tools/build.py",
+    "build": "npm run build:pages && npm run build:css"
+  },
+  "devDependencies": { "@tailwindcss/cli": "4.3.5", "tailwindcss": "4.3.5" }
+}
