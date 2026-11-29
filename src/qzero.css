@@ -5,10 +5,12 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @import "./theme.css";
+@import "./palettes.css";
 @import "./base.css";
 @import "./components.css" layer(components);
 @import "./mobile.css" layer(components);
 @import "./dark.css" layer(components);
+@import "./glass.css" layer(components);
 
 @source "../tools";
 @source "../screens";

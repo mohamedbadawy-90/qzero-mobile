@@ -1,5 +1,6 @@
 """Shared strings and components for doctor discovery (used by Home and the Doctors screens)."""
 from lib import *
+import gstrings  # noqa: F401  (strings shared with the BRD-gap screens)
 
 # ---- people and places (sample content)
 for k, ar, en in [('sara','د. سارة علي','Dr. Sara Ali'),('tarek','د. طارق نبيل','Dr. Tarek Nabil'),('heba','د. هبة فؤاد','Dr. Heba Fouad'),('mona','د. منى سعيد','Dr. Mona Saeed')]:
@@ -40,11 +41,7 @@ def promo():
 
 # ---- orders from the doctor (shown on Home and in notifications)
 L('od.h','من دكتورك','From your doctor')
-L('od.rx','روشتة جديدة','New prescription')
-L('od.rxS','د. سارة علي · اختار الصيدلية وأكّد','Dr. Sara Ali · choose a pharmacy and confirm')
-L('od.ref','إحالة تحاليل','Lab referral')
-L('od.refS','د. سارة علي · اختار المعمل','Dr. Sara Ali · choose the lab')
 L('nf.5','روشتة جديدة من د. سارة علي','New prescription from Dr. Sara Ali')
-L('nf.5s','أكّد الصيدلية عشان الدواء يتجهّز','Confirm the pharmacy so the medicines get prepared')
-L('nf.6','د. سارة علي طلبت تحاليل','Dr. Sara Ali requested lab tests')
-L('nf.6s','اختار المعمل المناسب','Choose the lab that suits you')
+L('nf.5s','اتفعّل تذكير الأدوية','Medicine reminders are on')
+L('nf.6','ميعاد اتفتح عند د. منى سعيد','A slot opened with Dr. Mona Saeed')
+L('nf.6s','العرض صالح 15 دقيقة','The offer is valid for 15 minutes')

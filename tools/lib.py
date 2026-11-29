@@ -59,10 +59,13 @@ SCREENS_INDEX = [
  # appointments
  ('appts','appts','list'),('specialty','appts','specialty'),('doctor','appts','doctor'),('day','appts','day'),('time','appts','time'),
  ('who','appts','who'),('review','appts','review'),('booked','appts','booked'),('queue','appts','queue'),('apptdetail','appts','detail'),('cancelbk','appts','cancel'),('summary','appts','summary'),
+ ('waitjoin','appts','waitlist'),('waitoffer','appts','waitlist-offer'),('late','appts','late'),('resched','appts','reschedule'),('scanqr','appts','check-in'),
+ ('rate','appts','rate'),('rxview','appts','prescription'),('medrem','appts','medicine-reminders'),
  # doctors (discover, profiles, promoted placement)
  ('finddoc','doctors','find'),('mydocs','doctors','mine'),('docprofile','doctors','profile'),('clinicprofile','doctors','clinic'),('whyad','doctors','why-promoted'),
- # orders from the doctor (prescription to a pharmacy, lab and imaging referrals)
- ('rxnew','orders','prescription'),('pharmchoose','orders','pharmacies'),('rxstatus','orders','prescription-status'),('refnew','orders','referral'),('refchoose','orders','referral-places'),('refstatus','orders','referral-status'),
+ # (pharmacy / lab ordering removed: out of scope for the MVP, the patient takes the stamped Rx)
+ # AI symptom guidance (FR-18)
+ ('symptoms','guide','symptoms'),('symresult','guide','result'),('redflag','guide','emergency'),
  # profile
  ('me','profile','me'),('addallergy','profile','add-allergy'),('editbasics','profile','edit-basics'),('history','profile','history'),
  ('visit','profile','visit'),('docs','profile','documents'),('sharing','profile','sharing'),('log','profile','access-log'),
@@ -70,8 +73,12 @@ SCREENS_INDEX = [
  ('inbox','requests','inbox'),('request','requests','request'),('approved','requests','approved'),('revoke','requests','revoke'),('code','requests','code'),
  # family
  ('family','family','list'),('addchild','family','add-child'),('addid','family','add-id'),('added','family','added'),('child','family','child'),('handoff','family','handoff'),
+ # chat with the clinic, complaints and suggestions (FR-07, FR-06)
+ ('chats','chat','list'),('thread','chat','thread'),('complaint','chat','complaint'),('complaintdone','chat','complaint-sent'),
+ # loyalty (FR-09)
+ ('points','points','home'),('redeem','points','redeem'),
  # settings
- ('settings','settings','home'),('privacy','settings','privacy'),('emergency','settings','emergency'),('security','settings','security'),('language','settings','language'),('delete','settings','delete'),
+ ('settings','settings','home'),('privacy','settings','privacy'),('emergency','settings','emergency'),('security','settings','security'),('language','settings','language'),('appearance','settings','appearance'),('delete','settings','delete'),
  # link (SMS approval on the web)
  ('sms','link','sms'),('lotp','link','otp'),('lrequest','link','request'),('ldone','link','done'),
  # states
@@ -94,6 +101,11 @@ L('common.optional', 'اختياري', 'Optional')
 for k, ar, en in [('home','الرئيسية','Home'),('appts','مواعيدي','Visits'),('profile','ملفي','Profile'),('requests','الطلبات','Requests')]:
     L('tab.' + k, ar, en)
 L('tab.label', 'التنقل الرئيسي', 'Main navigation')
+import json as _json
+L('common.palette', 'الثيم', 'Theme')
+L('ap.glass', 'زجاجي', 'Glass'); L('ap.flat', 'مسطّح', 'Flat')
+for _k, _ar, _en in _json.load(open(os.path.join(ROOT, 'tools/palettes.json'), encoding='utf-8')):
+    L('pal.' + _k, _ar, _en)
 
 # ---------------------------------------------------------------- components
 def statusbar():
@@ -176,13 +188,20 @@ def screen(sid, title_key, body, group_title=None):
     g, name = [(a[1], a[2]) for a in SCREENS_INDEX if a[0] == sid][0]
     SCREENS.append({'id': sid, 'group': g, 'name': name, 'title': title_key, 'body': body})
 
+def _flags(body):
+    m = re.search(r'<footer class="cta">(.*?)</footer>', body, re.S)
+    f = ''
+    if 'class="tabbar"' in body: f += ' has-tabs'
+    if m: f += ' has-cta2' if (m.group(1).count('class="btn') + m.group(1).count('<p ')) > 1 else ' has-cta'
+    return f
+
 def page_html(s, lang_default='ar'):
     root = '../../'
     s = dict(s)
     s['body'] = re.sub(r'</header>\s*<!--PROG-->(.*?)<!--/PROG-->', lambda m: m.group(1) + '</header>', s['body'], flags=re.S)
     return ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="color-scheme" content="light dark">\n'
-            '<title data-i18n="%s">%s</title>\n<link rel="stylesheet" href="%sdist/qzero.css">\n<script src="%sassets/theme.js"></script>\n</head>\n<body class="app">\n'
-            '<a class="skip-link" href="#main" data-i18n="common.skipLink">%s</a>\n<div class="screen">\n%s\n%s\n</div>\n'
+            '<title data-i18n="%s">%s</title>\n<link rel="stylesheet" href="%sdist/qzero.css">\n<script src="%sassets/theme.js"></script>\n<script src="%sassets/palette.js"></script>\n</head>\n<body class="app">\n'
+            '<a class="skip-link" href="#main" data-i18n="common.skipLink">%s</a>\n<div class="screen%s">\n%s\n%s\n</div>\n'
             '<script src="%sassets/locales/ar.js"></script>\n<script src="%sassets/locales/en.js"></script>\n<script src="%sassets/i18n.js"></script>\n<script src="%sassets/mobile.js"></script>\n</body>\n</html>\n'
-            % (s['title'], esc(LOC[s['title']][0]), root, root, esc(LOC['common.skipLink'][0]), statusbar(), s['body'], root, root, root, root))
+            % (s['title'], esc(LOC[s['title']][0]), root, root, root, esc(LOC['common.skipLink'][0]), _flags(s['body']), statusbar(), s['body'], root, root, root, root))

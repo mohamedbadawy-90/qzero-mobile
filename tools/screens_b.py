@@ -153,7 +153,8 @@ screen('queue', 't.queue', appbar('home', 'qu.h') + main(
     '<div class="tile tile-brand text-center"><p class="font-semibold text-brand-50">%s</p><p class="bignum" dir="ltr">12</p><p class="mt-2 text-brand-50">%s <b class="text-xl" dir="ltr">07</b></p><p class="mt-1 font-semibold text-brand-50">%s</p></div>' % (x('qu.my'), x('qu.now'), x('qu.ahead'))
     + '<p class="mt-4 flex items-center gap-2 font-semibold">%s%s</p>' % (ic('clock', 'size-5'), x('qu.eta'))
     + '<div class="tile tile-lemon mt-4 flex items-start gap-3">%s<div><b class="block">%s</b><span>%s</span></div></div>' % (ic('car', 'size-6'), x('qu.leave'), x('qu.leaveS'))
-    + '<p class="mt-4"><b>%s</b></p><p class="t-note">%s</p><p class="t-note mt-3" role="status" aria-live="polite">%s</p>' % (x('qu.clinic'), x('qu.session'), x('qu.live')))
+    + '<p class="mt-4"><b>%s</b></p><p class="t-note">%s</p><p class="t-note mt-3" role="status" aria-live="polite">%s</p>' % (x('qu.clinic'), x('qu.session'), x('qu.live'))
+    + '<ul class="rows mt-3"><li>%s</li><li>%s</li></ul>' % (row('qr-code', x('ck.h'), None, 'scanqr'), row('clock', x('lt.h'), None, 'late')))
     + cta('<a class="btn btn-soft" href="#">%s%s</a>' % (ic('map-pin', 'size-5'), x('qu.dir')), '<a class="btn btn-line" href="%s">%s</a>' % (href('cancelbk'), x('qu.cancel'))))
 
 # ---------------------------------------------------------------- appointment detail
@@ -166,7 +167,8 @@ L('ad.track','تابع دورك','Track your turn')
 screen('apptdetail', 't.apptdetail', appbar('appts', 'ad.h') + main(
     '<div class="card"><dl class="kv"><div><dt>%s</dt><dd>%s</dd></div><div><dt>%s</dt><dd>%s</dd></div><div><dt>%s</dt><dd>%s</dd></div></dl></div>' % (x('rv.doc'), x('dr.sara'), x('rv.when'), x('rv.whenV'), x('rv.who'), x('wh.meS'))
     + '<section class="tile tile-sky mt-5" aria-labelledby="sh-h"><h2 id="sh-h" class="flex items-center gap-2 font-bold">%s%s</h2><p class="mt-2">%s</p><a class="btn btn-line btn-sm mt-3 bg-surface" href="%s">%s</a></section>' % (
-        ic('shield-check', 'size-5'), x('ad.shared'), x('ad.scope'), href('sharing'), x('ad.stop')))
+        ic('shield-check', 'size-5'), x('ad.shared'), x('ad.scope'), href('sharing'), x('ad.stop'))
+    + '<ul class="rows mt-3"><li>%s</li></ul>' % row('calendar-clock', x('rs.h'), None, 'resched'))
     + cta(btn('ad.track', 'queue', 'primary', icon='timer'), '<a class="btn btn-line" href="%s">%s</a>' % (href('cancelbk'), x('qu.cancel'))))
 
 # ---------------------------------------------------------------- visit summary
@@ -190,5 +192,6 @@ screen('summary', 't.summary', appbar('appts', 'sm.h') + main(
     + '<h2 class="t-label mt-5">%s</h2><p class="mt-1 text-lg font-semibold">%s</p>' % (x('sm.dx'), x('sm.dxv'))
     + '<p class="banner banner-warn mt-4">%s%s</p>' % (ic('alert-circle', 'size-5'), x('sm.warn', 'span'))
     + '<h2 class="t-label mt-6">%s</h2><ul class="rows mt-1"><li>%s</li><li>%s</li></ul>' % (x('sm.rx'), row('pill', x('sm.rx1'), x('sm.rx1s')), row('pill', x('sm.rx2'), x('sm.rx2s')))
-    + '<h2 class="t-label mt-5">%s</h2><p class="mt-1">%s</p>' % (x('sm.adv'), x('sm.advv')))
-    + cta('<a class="btn btn-primary" href="#">%s%s</a>' % (ic('download', 'size-5'), x('sm.pdf')), '<a class="btn btn-line" href="%s">%s</a>' % (href('me'), x('sm.add'))))
+    + '<h2 class="t-label mt-5">%s</h2><p class="mt-1">%s</p>' % (x('sm.adv'), x('sm.advv'))
+    + '<ul class="rows mt-3"><li>%s</li><li>%s</li></ul>' % (row('bell-ring', x('rx.rem'), None, 'rxview'), row('star', x('rt.h'), None, 'rate')))
+    + cta('<a class="btn btn-primary" href="%s">%s%s</a>' % (href('rxview'), ic('download', 'size-5'), x('sm.pdf')), '<a class="btn btn-line" href="%s">%s</a>' % (href('me'), x('sm.add'))))

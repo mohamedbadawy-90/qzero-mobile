@@ -24,7 +24,7 @@ screen('settings', 't.settings', appbar('me', 'st.h') + main(
     '<div class="card flex items-center gap-4">%s<div><b class="block text-lg">%s</b><span class="t-note" dir="ltr">+20 101 234 5678</span></div></div>' % (avatar('أ', 'avatar-lg'), x('w.card.name', 'span'))
     + '<ul class="rows mt-4">%s</ul>' % ''.join('<li>%s</li>' % row(i, x(a), x(b) if b else None, to) for i, a, b, to in (
         ('lock', 'st.privacy', 'st.privacyS', 'privacy'), ('siren', 'st.emerg', 'st.emergS', 'emergency'), ('fingerprint', 'st.sec', 'st.secS', 'security'),
-        ('languages', 'st.lang', 'st.langS', 'language'), ('help-circle', 'st.help', None, '#')))
+        ('languages', 'st.lang', 'st.langS', 'language'), ('palette', 'st.look', 'st.lookS', 'appearance'), ('help-circle', 'st.help', None, '#')))
     + '<ul class="rows mt-2"><li>%s</li><li><a class="row text-danger-700" href="%s"><span class="row-ico !bg-danger-50 !text-danger-700">%s</span><span class="row-main"><b>%s</b></span></a></li></ul>' % (
         row('log-out', x('st.logout'), None, 'welcome'), href('delete'), ic('trash-2', 'size-5'), x('st.delete'))
     + x('st.ver', 'p', 't-note mt-5 text-center')) + tabbar('profile'))
