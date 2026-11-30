@@ -2,13 +2,13 @@
    one deep gradient hero per screen. All colours come from the palette tokens (src/palettes.css), so the theme dropdown re-colours everything.
    Rules kept from the base system: selectable states (checked / focus) are never overridden here; text stays on near-opaque glass. */
 
-:root { --sheen-a: .5; --sheen-b: .08; --sheen-t: .28; --glass: rgb(255 255 255 / .34); --glass-strong: rgb(255 255 255 / .62); --glass-line: rgb(255 255 255 / .85); --glass-shadow: 30 41 59; }
-:root[data-theme="dark"] { --sheen-a: .1; --sheen-b: .02; --sheen-t: .05; --glass: rgb(255 255 255 / .075); --glass-strong: rgb(24 32 52 / .82); --glass-line: rgb(255 255 255 / .14); --glass-shadow: 0 0 0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sheen-a: .1; --sheen-b: .02; --sheen-t: .05; --glass: rgb(255 255 255 / .075); --glass-strong: rgb(24 32 52 / .82); --glass-line: rgb(255 255 255 / .14); --glass-shadow: 0 0 0; } }
+:root { --sheen-a: .6; --sheen-b: .06; --sheen-t: .3; --glass: rgb(255 252 247 / .34); --glass-strong: rgb(255 252 247 / .6); --glass-line: rgb(255 255 255 / .9); --glass-shadow: 70 48 28; }
+:root[data-theme="dark"] { --sheen-a: .14; --sheen-b: .03; --sheen-t: .12; --glass: rgb(176 160 146 / .17); --glass-strong: rgb(74 66 60 / .72); --glass-line: rgb(255 255 255 / .2); --glass-shadow: 0 0 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sheen-a: .14; --sheen-b: .03; --sheen-t: .12; --glass: rgb(176 160 146 / .17); --glass-strong: rgb(74 66 60 / .72); --glass-line: rgb(255 255 255 / .2); --glass-shadow: 0 0 0; } }
 
 /* ---- Canvas: a soft glow from the theme colour (this is the "blurred photo" behind the glass) ---- */
 .screen {
-  background-color: var(--color-canvas);
+  background-color: #F3ECE3;
   background-image:
     radial-gradient(90% 46% at 10% 2%, var(--bg-1), transparent 78%),
     radial-gradient(80% 44% at 100% 42%, var(--bg-2), transparent 78%),
@@ -20,8 +20,8 @@
 /* ---- Glass surfaces ---- */
 .card, .tile-sky, .tile-mint, .tile-lemon, .tile-blush, .tile-sage {
   border: 1px solid var(--glass-line); border-radius: 2rem;
-  -webkit-backdrop-filter: blur(36px) saturate(1.9); backdrop-filter: blur(36px) saturate(1.9);
-  box-shadow: 0 14px 40px -22px rgb(var(--glass-shadow) / .16), inset 0 1px 0 rgb(255 255 255 / .6);
+  -webkit-backdrop-filter: blur(44px) saturate(2); backdrop-filter: blur(44px) saturate(2);
+  box-shadow: 0 22px 54px -26px rgb(var(--glass-shadow) / .24), inset 0 1px 0 rgb(255 255 255 / .85), inset 0 -1px 0 rgb(255 255 255 / .25);
 }
 .card { background: linear-gradient(135deg, rgb(255 255 255 / var(--sheen-a)), rgb(255 255 255 / var(--sheen-b))), var(--glass); }
 .tile-sky   { background: linear-gradient(135deg, rgb(255 255 255 / var(--sheen-t)), rgb(255 255 255 / 0)), color-mix(in srgb, var(--color-tint-sky) 62%, transparent); }
@@ -169,3 +169,58 @@
 :root[data-style="flat"] .btn-soft:hover { background-color: var(--color-brand-200); }
 :root[data-style="flat"] .btn-ink:hover { opacity: .88; }
 :root[data-style="flat"] .btn[aria-disabled="true"], :root[data-style="flat"] .btn:disabled { background-color: var(--color-ink-200); background-image: none; color: var(--color-ink-600); border-color: transparent; } /* flat disabled */
+
+/* ---- Dark: smoky charcoal glass (frosted panels over a soft glow), bright rim, deep shadow ---- */
+:root[data-theme="dark"] .card, :root[data-theme="dark"] .tile-sky, :root[data-theme="dark"] .tile-mint, :root[data-theme="dark"] .tile-lemon, :root[data-theme="dark"] .tile-blush, :root[data-theme="dark"] .tile-sage {
+  box-shadow: 0 24px 56px -22px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .16), inset 0 -1px 0 rgb(255 255 255 / .04);
+}
+:root[data-theme="dark"] .tabbar, :root[data-theme="dark"] .cta { box-shadow: 0 26px 56px -20px rgb(0 0 0 / .75), inset 0 1px 0 rgb(255 255 255 / .16); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card, :root:not([data-theme="light"]) .tile-sky, :root:not([data-theme="light"]) .tile-mint, :root:not([data-theme="light"]) .tile-lemon, :root:not([data-theme="light"]) .tile-blush, :root:not([data-theme="light"]) .tile-sage {
+    box-shadow: 0 24px 56px -22px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .16), inset 0 -1px 0 rgb(255 255 255 / .04);
+  }
+}
+
+/* ---- Dark: vivid colour tiles (the reference mixes taupe glass with saturated blue / green / purple blocks) ---- */ /* vivid tiles */
+:root[data-theme="dark"] .tile-sky, :root[data-theme="dark"] .tile-mint, :root[data-theme="dark"] .tile-lemon, :root[data-theme="dark"] .tile-blush, :root[data-theme="dark"] .tile-sage { color: #fff; border-color: rgb(255 255 255 / .22); --color-ink-900: #fff; --color-ink-700: rgb(255 255 255 / .92); --color-ink-600: rgb(255 255 255 / .88); --color-ink-500: rgb(255 255 255 / .85); --color-brand-700: #fff; --color-brand-800: #fff; }
+:root[data-theme="dark"] .tile-sky { background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0)), var(--color-tint-sky); }
+:root[data-theme="dark"] .tile-mint { background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0)), var(--color-tint-mint); }
+:root[data-theme="dark"] .tile-lemon { background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0)), var(--color-tint-lemon); }
+:root[data-theme="dark"] .tile-blush { background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0)), var(--color-tint-blush); }
+:root[data-theme="dark"] .tile-sage { background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0)), var(--color-tint-sage); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tile-sky, :root:not([data-theme="light"]) .tile-mint, :root:not([data-theme="light"]) .tile-lemon, :root:not([data-theme="light"]) .tile-blush, :root:not([data-theme="light"]) .tile-sage { color: #fff; border-color: rgb(255 255 255 / .22); --color-ink-900: #fff; --color-ink-700: rgb(255 255 255 / .92); --color-ink-600: rgb(255 255 255 / .88); --color-ink-500: rgb(255 255 255 / .85); --color-brand-700: #fff; --color-brand-800: #fff; }
+  :root:not([data-theme="light"]) .tile-sky { background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0)), var(--color-tint-sky); }
+  :root:not([data-theme="light"]) .tile-mint { background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0)), var(--color-tint-mint); }
+  :root:not([data-theme="light"]) .tile-lemon { background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0)), var(--color-tint-lemon); }
+  :root:not([data-theme="light"]) .tile-blush { background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0)), var(--color-tint-blush); }
+  :root:not([data-theme="light"]) .tile-sage { background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0)), var(--color-tint-sage); }
+}
+
+/* ---- Light: same glass as the dark reference, on a warm blurred backdrop, with vivid colour blocks ---- */
+:root:not([data-theme="dark"]) .tile-sky, :root:not([data-theme="dark"]) .tile-mint, :root:not([data-theme="dark"]) .tile-lemon, :root:not([data-theme="dark"]) .tile-blush, :root:not([data-theme="dark"]) .tile-sage { color: #fff; border-color: rgb(255 255 255 / .35); --color-ink-900: #fff; --color-ink-700: rgb(255 255 255 / .94); --color-ink-600: rgb(255 255 255 / .9); --color-ink-500: rgb(255 255 255 / .88); --color-brand-700: #fff; --color-brand-800: #fff; }
+:root:not([data-theme="dark"]) .tile-sky { background: linear-gradient(135deg, rgb(255 255 255 / .24), rgb(255 255 255 / 0)), var(--vivid-sky, var(--color-brand-600)); }
+:root:not([data-theme="dark"]) .tile-mint { background: linear-gradient(135deg, rgb(255 255 255 / .24), rgb(255 255 255 / 0)), var(--tile-mint); }
+:root:not([data-theme="dark"]) .tile-lemon { background: linear-gradient(135deg, rgb(255 255 255 / .24), rgb(255 255 255 / 0)), var(--tile-lemon); }
+:root:not([data-theme="dark"]) .tile-blush { background: linear-gradient(135deg, rgb(255 255 255 / .24), rgb(255 255 255 / 0)), var(--tile-blush); }
+:root:not([data-theme="dark"]) .tile-sage { background: linear-gradient(135deg, rgb(255 255 255 / .24), rgb(255 255 255 / 0)), var(--tile-sage); }
+/* light elements sitting inside a vivid tile keep dark text */
+:root:not([data-theme="dark"]) .tile-sky .bg-surface, :root:not([data-theme="dark"]) .tile-mint .bg-surface, :root:not([data-theme="dark"]) .tile-lemon .bg-surface, :root:not([data-theme="dark"]) .tile-blush .bg-surface, :root:not([data-theme="dark"]) .tile-sage .bg-surface,
+:root:not([data-theme="dark"]) .tile-sky .card, :root:not([data-theme="dark"]) .tile-mint .card, :root:not([data-theme="dark"]) .tile-lemon .card { color: #0F172A; --color-ink-900: #0F172A; --color-ink-700: #334155; --color-ink-600: #475569; --color-ink-500: #566579; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile-sky, :root:not([data-theme="light"]) .tile-mint { }
+}
+
+/* dark base: the warm cream base is for light only */ /* dark base */
+:root[data-theme="dark"] .screen { background-color: var(--color-canvas); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .screen { background-color: var(--color-canvas); } }
+:root[data-theme="dark"] body.app { background-color: var(--color-canvas); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.app { background-color: var(--color-canvas); } }
+/* dropdown arrow: comfortable distance from the edge, both directions, light and dark */
+.pal-select { padding-inline-start: 1.25rem; padding-inline-end: 3.25rem; background-size: 1.1rem; background-position: right 1.25rem center; }
+[dir="rtl"] .pal-select { background-position: left 1.25rem center; }
+:root[data-theme="dark"] .pal-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23CEC7C0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pal-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23CEC7C0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); } }
+.pal-float .pal-select { padding-inline-end: 3rem; background-position: right 1rem center; } [dir="rtl"] .pal-float .pal-select { background-position: left 1rem center; }
+
+/* secondary text on the strong-colour ink/brand tiles must stay readable on every theme colour */
+:root .tile-ink, :root .tile-brand { --color-ink-300: #fff; --color-danger-border: #FFE4E6; }

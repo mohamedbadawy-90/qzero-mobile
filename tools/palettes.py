@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # key, label ar, label en, hue (deg), saturation (0..1)
 PALETTES = [
  ('ocean',    'أزرق المحيط',  'Ocean',     206, .90),
+ ('royal',    'أزرق ملكي',    'Royal',     228, .88),
  ('rose',     'وردي',         'Rose',      345, .72),
  ('emerald',  'أخضر زمردي',  'Emerald',   160, .80),
  ('violet',   'بنفسجي',       'Violet',    262, .70),
@@ -33,6 +34,14 @@ def darken_until(h, s, l, target, against='#FFFFFF'):
         l -= .01
     return l
 
+def tiles(h, s):
+    """Secondary colour blocks (the 'mint / lemon / blush / sage' tiles) follow the theme: analogous hues of the palette, tuned for white text."""
+    out = {}
+    for name, off in (('mint', 28), ('lemon', -28), ('blush', 62), ('sage', -62)):
+        hh = h + off; ss = max(min(s, .85) * .9, .06)
+        out['tile-' + name] = hsl(hh, ss, darken_until(hh, ss, .5, 5.0))
+    return out
+
 def light(h, s):
     l6 = darken_until(h, s, .5, 5.6)
     l7, l8, l9 = l6 - .07, l6 - .13, l6 - .19
@@ -44,22 +53,27 @@ def light(h, s):
      'bg-1': hsl(h, .8 if s > .3 else .2, .94), 'bg-2': hsl(h + 38, .75 if s > .3 else .2, .955), 'bg-3': hsl(h - 34, .7 if s > .3 else .2, .965),
      'hero-a': hsl(h, s, l8 - .04), 'hero-b': hsl(h, s, l6 - .05),
     }
+    d.update(tiles(h, s))
     return d
 
 def dark(h, s):
     l6 = darken_until(h, s, .5, 5.6)
-    return {
+    d = {
      'brand-50': hsl(h, s * .55, .14), 'brand-100': hsl(h, s * .55, .19), 'brand-200': hsl(h, s * .55, .29), 'brand-300': hsl(h, s, .6), 'brand-400': hsl(h, s, .68),
      'brand-700': hsl(h, s * .9, .8), 'brand-800': hsl(h, s * .85, .86), 'brand-900': hsl(h, s * .8, .91),
-     'tint-sky': hsl(h, s * .55, .17), 'primary-hover': hsl(h, s, l6 - .05), 'primary-active': hsl(h, s, l6 - .1), 'focus': hsl(h, s * .9, .8),
-     'bg-1': hsl(h, s * .45, .13), 'bg-2': hsl(h + 38, s * .35, .115), 'bg-3': hsl(h - 34, s * .35, .105),
+     'tint-sky': hsl(h, s, l6), 'primary-hover': hsl(h, s, l6 - .05), 'primary-active': hsl(h, s, l6 - .1), 'focus': hsl(h, s * .9, .8),
+     'bg-1': '#5B4A3D', 'bg-2': '#3B4630', 'bg-3': '#4A3935',
      'hero-a': hsl(h, s, l6 - .16), 'hero-b': hsl(h, s, l6 - .04),
     }
+    t = tiles(h, s)
+    d.update(t)
+    d.update({'tint-mint': t['tile-mint'], 'tint-lemon': t['tile-lemon'], 'tint-blush': t['tile-blush'], 'tint-sage': t['tile-sage']})
+    return d
 
 def decl(d):
     out = []
     for k, v in d.items():
-        name = ('--color-' + k) if not k.startswith(('bg-', 'hero-')) else ('--' + k)
+        name = ('--color-' + k) if not k.startswith(('bg-', 'hero-', 'tile-')) else ('--' + k)
         out.append('%s: %s;' % (name, v))
     return ' '.join(out)
 

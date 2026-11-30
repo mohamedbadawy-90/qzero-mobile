@@ -14,8 +14,8 @@ L('st.emerg','بطاقة الطوارئ','Emergency card')
 L('st.emergS','فصيلة الدم والحساسية من شاشة القفل','Blood type and allergies from the lock screen')
 L('st.sec','الأمان','Security')
 L('st.secS','البصمة والأجهزة','Biometrics and devices')
-L('st.lang','اللغة والمظهر','Language and appearance')
-L('st.langS','العربية · مظهر تلقائي','Arabic · automatic appearance')
+L('st.lang','اللغة والإشعارات','Language and notifications')
+L('st.langS','عربي · English','Arabic · English')
 L('st.help','المساعدة والدعم','Help and support')
 L('st.logout','تسجيل الخروج','Sign out')
 L('st.delete','حذف الحساب','Delete account')
@@ -85,8 +85,8 @@ screen('security', 't.security', appbar('settings', 'se.h') + main(
     + '<a class="btn btn-line mt-4 w-full" href="#">%s</a><p class="banner banner-info mt-5">%s%s</p>' % (x('se.out'), ic('info', 'size-5'), x('se.lost', 'span'))))
 
 # ---- language and notifications
-L('t.language','اللغة والمظهر · QZero','Language and appearance · QZero')
-L('lg2.h','اللغة والمظهر','Language and appearance')
+L('t.language','اللغة والإشعارات · QZero','Language and notifications · QZero')
+L('lg2.h','اللغة والإشعارات','Language and notifications')
 L('lg2.theme','المظهر','Appearance')
 L('lg2.themeS','"تلقائي" يتبع إعداد جهازك.','"Auto" follows your device setting.')
 L('lg2.t.auto','تلقائي','Auto')
@@ -102,8 +102,7 @@ L('lg2.n3s','لما دورك يقرّب.','When your turn gets close.')
 sw2 = ('<li class="flex items-center gap-3 py-3"><label class="row-main" for="%s"><b>%s</b>%s</label><span class="sw"><input id="%s" type="checkbox" role="switch" checked%s><span></span></span></li>')
 screen('language', 't.language', appbar('settings', 'lg2.h') + main(
     '<div class="card mt-2 flex items-center justify-between gap-3"><b>%s</b><button type="button" class="btn btn-line btn-sm" data-lang-toggle>English</button></div>' % x('lg2.lang')
-    + '<h2 class="t-label mt-6">%s</h2><div class="seg mt-2" role="radiogroup" aria-label="%s">%s</div><p class="t-note mt-2">%s</p>' % (x('lg2.theme'), LOC['lg2.theme'][0], ''.join(
-        '<label><input type="radio" name="theme" data-theme-set="%s"%s>%s</label>' % (k, ' checked' if k == 'auto' else '', x('lg2.t.' + k)) for k in ('auto', 'light', 'dark')), x('lg2.themeS'))
+    + '<ul class="rows mt-3"><li>%s</li></ul>' % row('palette', x('st.look'), x('st.lookS'), 'appearance')
     + '<h2 class="t-label mt-6">%s</h2><ul class="rows mt-1">%s%s%s</ul>' % (x('lg2.n'),
         sw2 % ('n1', x('lg2.n1'), '<small>%s</small>' % x('lg2.n1s'), 'n1', ' disabled'), sw2 % ('n2', x('lg2.n2'), '', 'n2', ''), sw2 % ('n3', x('lg2.n3'), '<small>%s</small>' % x('lg2.n3s'), 'n3', ''))))
 

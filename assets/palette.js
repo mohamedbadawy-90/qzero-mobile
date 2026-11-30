@@ -2,11 +2,15 @@
    Saved in localStorage; ?palette= wins. Flutter equivalent: a ThemeData built from the same token table (docs/FLUTTER-HANDOFF.md). */
 (function () {
   var KEY = 'qz-palette', root = document.documentElement;
-  var LIST = ['ocean', 'rose', 'emerald', 'violet', 'sunset', 'graphite'];
-  var SW = { ocean: '#096AB3', rose: '#C52049', emerald: '#0D7351', violet: '#6826D9', sunset: '#AB470D', graphite: '#5A687C' };
+  var LIST = ['royal', 'ocean', 'rose', 'emerald', 'violet', 'sunset', 'graphite'];
+  var SW = { royal: '#2B4BE0', ocean: '#096AB3', rose: '#C52049', emerald: '#0D7351', violet: '#6826D9', sunset: '#AB470D', graphite: '#5A687C' };
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   var q = new URLSearchParams(location.search).get('palette');
-  var cur = LIST.indexOf(q) > -1 ? q : (LIST.indexOf(stored()) > -1 ? stored() : 'rose');
+  /* No explicit choice yet: start on Royal (the vivid blue of the reference), in light and dark. A tap or ?palette= makes the choice explicit. */
+  var explicit = LIST.indexOf(q) > -1 || LIST.indexOf(stored()) > -1;
+  function osDark() { return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
+  function isDark() { var t = root.getAttribute('data-theme'); return t === 'dark' || (t !== 'light' && osDark()); }
+  var cur = LIST.indexOf(q) > -1 ? q : (LIST.indexOf(stored()) > -1 ? stored() : 'royal');
   root.setAttribute('data-palette', cur);
   function name(k) { return window.QZ ? window.QZ.t('pal.' + k) : k; }
   function fill(sel) {
@@ -16,22 +20,23 @@
   }
   function dots() {
     document.querySelectorAll('[data-palette-dot]').forEach(function (d) { d.style.background = SW[cur]; });
+    document.querySelectorAll('[data-palette-name]').forEach(function (n) { n.textContent = name(cur); });
     document.querySelectorAll('[data-palette-pick]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-palette-pick') === cur)); b.setAttribute('aria-label', name(b.getAttribute('data-palette-pick'))); });
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-palette-pick]'); if (b) set(b.getAttribute('data-palette-pick')); });
   function sync() { document.querySelectorAll('select[data-palette-select]').forEach(function (s) { fill(s); }); dots(); if (window.QZStyle) styleSync(); }
   function set(v) {
-    if (LIST.indexOf(v) < 0) return; cur = v; try { localStorage.setItem(KEY, v); } catch (e) {}
+    if (LIST.indexOf(v) < 0) return; cur = v; explicit = true; try { localStorage.setItem(KEY, v); } catch (e) {}
     root.setAttribute('data-palette', v); sync(); document.dispatchEvent(new CustomEvent('qz:palette', { detail: { palette: v } }));
   }
   document.addEventListener('change', function (e) { var s = e.target.closest && e.target.closest('select[data-palette-select]'); if (s) set(s.value); });
   document.addEventListener('qz:lang', sync);
+  document.addEventListener('qz:theme', function () { if (explicit) return; cur = 'royal'; root.setAttribute('data-palette', cur); sync(); });
   function floating() {
     if (!document.body.classList.contains('app') || document.querySelector('.pal-float')) return;
     var d = document.createElement('div'); d.className = 'pal-float';
-    d.innerHTML = '<div class="pal-dots" role="group">' + LIST.map(function (k) { return '<button type="button" class="swatch" data-palette-pick="' + k + '" aria-pressed="false"><i style="background:' + SW[k] + '"></i></button>'; }).join('') + '</div><label for="pal-f" class="sr-only" data-i18n="common.palette"></label><select id="pal-f" class="pal-select" data-palette-select></select><div class="seg-mini" role="group"><button type="button" data-style-pick="glass" aria-pressed="false"></button><button type="button" data-style-pick="flat" aria-pressed="false"></button></div>';
+    d.innerHTML = '<div class="pal-dots" role="group">' + LIST.map(function (k) { return '<button type="button" class="swatch" data-palette-pick="' + k + '" aria-pressed="false"><i style="background:' + SW[k] + '"></i></button>'; }).join('') + '</div><div class="seg-mini" role="group"><button type="button" data-mode-pick="auto" aria-pressed="false"></button><button type="button" data-mode-pick="light" aria-pressed="false"></button><button type="button" data-mode-pick="dark" aria-pressed="false"></button></div><div class="seg-mini" role="group"><button type="button" data-style-pick="glass" aria-pressed="false"></button><button type="button" data-style-pick="flat" aria-pressed="false"></button></div>';
     document.body.appendChild(d);
-    var l = d.querySelector('label'); l.textContent = window.QZ ? window.QZ.t('common.palette') : 'Theme';
     sync();
     d.querySelectorAll('[data-palette-pick]').forEach(function (b) { b.setAttribute('aria-label', name(b.getAttribute('data-palette-pick'))); });
   }

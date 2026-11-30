@@ -10,11 +10,16 @@
     return (navigator.language || 'ar').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar';
   }
   var lang = initial();
+  /* Arabic text with Latin numbers: wrap every number (with its #, +, %, :, / marks) in a left-to-right isolate so "#07" stays "#07" and "+10" stays "+10". */
+  var NUM = /([#+]?\d[\d.,:\/%+\-]*)/g;
+  function isolateNumbers(s) {
+    return s.split(/(<[^>]*>)/).map(function (part) { return part.charAt(0) === '<' ? part : part.replace(NUM, '\u2066$1\u2069'); }).join('');
+  }
   function t(key, vars) {
     var s = DICT[lang] && DICT[lang][key];
     if (s == null) s = (DICT.ar && DICT.ar[key]) || key;
     if (vars) s = s.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] != null ? vars[k] : ''; });
-    return s;
+    return lang === 'ar' ? isolateNumbers(s) : s;
   }
   function apply() {
     var root = document.documentElement;

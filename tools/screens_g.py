@@ -131,12 +131,12 @@ body = (appbar('points', 'rdm.h') + main(
 screen('redeem', 't.redeem', body + cta(btn('rd.use', 'points', 'primary')))
 
 # ---------------------------------------------------------------- appearance: theme dropdown + swatches + glass/flat
-SW = (('ocean', '#096AB3'), ('rose', '#C52049'), ('emerald', '#0D7351'), ('violet', '#6826D9'), ('sunset', '#AB470D'), ('graphite', '#5A687C'))
+SW = (('royal', '#2B4BE0'), ('ocean', '#096AB3'), ('rose', '#C52049'), ('emerald', '#0D7351'), ('violet', '#6826D9'), ('sunset', '#AB470D'), ('graphite', '#5A687C'))
 swatches = ''.join('<button type="button" class="swatch" data-palette-pick="%s" aria-pressed="false" %s><i style="background:%s"></i></button>' % (k, xa(aria_label='pal.' + k), c) for k, c in SW)
 mode = ''.join('<label><input type="radio" name="mode" data-theme-set="%s">%s</label>' % (v, x(k)) for v, k in (('auto', 'ap.auto'), ('light', 'ap.light'), ('dark', 'ap.dark')))
 stylesel = ''.join('<label><input type="radio" name="style" data-style-set="%s">%s</label>' % (v, x(k)) for v, k in (('glass', 'ap.glass'), ('flat', 'ap.flat')))
 body = (appbar('settings', 'lk.h') + main(
-    x('ap.sub', 'p', 't-lead') + '<label class="t-label mt-5 block" for="pal">%s</label><select id="pal" class="pal-select mt-2" data-palette-select></select><div class="pal-dots mt-2" role="group" %s>%s</div>' % (x('ap.pal'), xa(aria_label='ap.pal'), swatches)
+    x('ap.sub', 'p', 't-lead') + '<p class="t-label mt-5" id="pal-l">%s: <b data-palette-name></b></p><div class="pal-dots mt-2" role="group" %s>%s</div>' % (x('ap.pal'), xa(aria_label='ap.pal'), swatches)
     + '<fieldset class="mt-5"><legend class="t-label">%s</legend><div class="seg mt-2">%s</div><p class="t-note mt-2">%s</p></fieldset>' % (x('ap.style'), stylesel, x('ap.styleS'))
     + '<fieldset class="mt-5"><legend class="t-label">%s</legend><div class="seg mt-2">%s</div></fieldset>' % (x('ap.mode'), mode)
     + '<h2 class="mt-6 font-bold">%s</h2><section class="hero mt-2 p-5"><p class="text-xl font-extrabold">%s</p><p class="hero-sub mt-1">%s</p><span class="btn btn-white btn-sm mt-3" aria-hidden="true">%s</span></section>' % (x('ap.prev'), x('ap.prevBtn'), x('ap.prevS'), x('ap.prevBtn'))
